@@ -1,0 +1,4 @@
+Metode,Jumlah fitur,K,CV F1 (latih),Val Acc,Test Acc,Test Precision,Test Recall,Test F1
+KNN semua fitur,12,11,0.582,0.643,0.556,0.461,0.433,0.435
+KNN + Filter MI,2,3,0.596,0.714,0.704,0.655,0.622,0.634
+KNN + GA,2,5,0.652,0.714,0.667,0.489,0.533,0.502

@@ -1,0 +1,41 @@
+{
+  "selected": [
+    "Stress Level",
+    "Systolic BP"
+  ],
+  "table": [
+    {
+      "Metode": "KNN semua fitur",
+      "Jumlah fitur": 12,
+      "K": 11,
+      "CV F1 (latih)": 0.582,
+      "Val Acc": 0.643,
+      "Test Acc": 0.556,
+      "Test Precision": 0.461,
+      "Test Recall": 0.433,
+      "Test F1": 0.435
+    },
+    {
+      "Metode": "KNN + Filter MI",
+      "Jumlah fitur": 2,
+      "K": 3,
+      "CV F1 (latih)": 0.596,
+      "Val Acc": 0.714,
+      "Test Acc": 0.704,
+      "Test Precision": 0.655,
+      "Test Recall": 0.622,
+      "Test F1": 0.634
+    },
+    {
+      "Metode": "KNN + GA",
+      "Jumlah fitur": 2,
+      "K": 5,
+      "CV F1 (latih)": 0.652,
+      "Val Acc": 0.714,
+      "Test Acc": 0.667,
+      "Test Precision": 0.489,
+      "Test Recall": 0.533,
+      "Test F1": 0.502
+    }
+  ]
+}
