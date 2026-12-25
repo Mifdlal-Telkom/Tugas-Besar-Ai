@@ -1,177 +1,67 @@
-# Klasifikasi Gangguan Tidur dengan KNN dan Algoritma Genetika
+# Klasifikasi Gangguan Tidur Menggunakan K-Nearest Neighbors dan Algoritma Genetika
 
-Tugas besar Kecerdasan Buatan. Ada dua percobaan yang dijalankan sendiri-sendiri, karena kolom, sumber data, dan labelnya beda:
+Tugas Besar Kecerdasan Buatan, Program Studi (isi prodi), Fakultas (isi fakultas), Universitas Telkom (2026).
 
-1. **Onidra (insomnia).** Menebak kolom `Doctor Opinion Insomnia`: `No insomnia`, `Subthreshold insomnia`, `Moderate insomnia`, atau `Severe insomnia`.
-2. **Kesehatan dan Gaya Hidup Tidur.** Menebak kolom `Sleep Disorder`: `None`, `Insomnia`, atau `Sleep Apnea`. Dataset ini sintetis, jadi hanya untuk mencoba metodenya.
+Dosen pengampu: (isi nama dosen)
 
-Di tiap percobaan kami membandingkan:
+## Anggota
 
-- **KNN dasar**, nilai K dicari dengan `GridSearchCV`.
-- **KNN + GA**, fitur dan nilai K dipilih sekaligus oleh Algoritma Genetika.
-
-
-## Yang dibutuhkan
-
-- Python 3.10 ke atas (disarankan 3.11 atau 3.12) dan `pip`
-- Windows, macOS, Linux, atau Google Colab
-- RAM yang cukup untuk membuka file Excel Onidra
-
-## Isi folder
-
-Semua ada di dalam `Sleep Disorder/`.
-
-```text
-Sleep Disorder/
-├── data/
-│   ├── raw/            dataset asli
-│   └── templates/      templat CSV untuk data baru
-├── docs/               panduan tambahan
-├── models/             model yang sudah dilatih
-├── notebooks/          notebook per tahap
-├── outputs/            hasil dan grafik
-├── src/                kode utama
-├── tests/              pengujian
-├── app.py              aplikasi Streamlit
-├── main.py             menjalankan eksperimen
-├── requirements.txt
-├── MODEL_CARD.md
-└── *.bat               jalan pintas untuk Windows
-```
-
-## Menjalankan di Windows
-
-Download atau clone repo ini, buka folder `Sleep Disorder`, lalu ketik `cmd` di address bar File Explorer.
-
-Buat dan aktifkan virtual environment:
-
-```bat
-py -m venv .venv
-.venv\Scripts\activate.bat
-```
-
-Kalau pakai PowerShell, aktifkan dengan `.\.venv\Scripts\Activate.ps1`. Kalau ditolak, pakai Command Prompt saja.
-
-Pasang library (atau klik dua kali `setup_windows.bat`):
-
-```bat
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
-
-Cek data dulu (hasilnya di `outputs/results/` dan `outputs/figures/`):
-
-```bat
-python main.py --dataset all --eda-only
-```
-
-Coba jalankan versi ringan untuk memastikan tidak ada error. Hasilnya jangan dipakai sebagai hasil akhir.
-
-```bat
-python main.py --dataset all --population 4 --generations 2 --ga-cv 2
-```
-
-Kalau aman, jalankan yang penuh:
-
-```bat
-python main.py --dataset all
-```
-
-## Menjalankan di Google Colab
-
-Upload folder proyek ke Google Drive, lalu di notebook Colab:
-
-```python
-from google.colab import drive
-drive.mount('/content/drive')
-
-# sesuaikan dengan lokasi folder kamu
-%cd "/content/drive/MyDrive/Tugas-Besar-Ai/Sleep Disorder"
-
-!pip install -r requirements.txt
-!python main.py --dataset all --eda-only
-!python main.py --dataset all
-```
-
-Kalau pakai notebook di `notebooks/`, cek dulu path di sel paling atas.
-
-## Pilihan perintah
-
-```bash
-python main.py --dataset insomnia            # Onidra saja
-python main.py --dataset sleep_lifestyle     # dataset kedua saja
-python main.py --dataset all --population 12 --generations 8 --ga-cv 3
-python main.py --help
-```
-
-Tambahkan `--eda-only` kalau cuma mau analisis data.
-
-Bawaan GA di kode: populasi 8, 4 generasi, 3-fold CV. Ini baru setelan awal, jadi perlu diuji lagi sebelum dipakai untuk eksperimen akhir.
-
-## Aplikasi Streamlit
-
-```bash
-python -m streamlit run app.py
-```
-
-Buka `http://localhost:8501`. Untuk berhenti, tekan `Ctrl+C` di terminal.
-
-Ada empat menu:
-
-- **Ringkasan**: perbandingan hasil, confusion matrix, dan grafik GA
-- **Pelatihan Model**: melatih dan menyimpan model
-- **Prediksi Manual**: isi data satu responden
-- **Prediksi CSV**: prediksi banyak data sekaligus, hasilnya bisa diunduh
-
-Model harus sudah dilatih sebelum menu prediksi dipakai.
-
-Untuk data baru, pakai templat di `data/templates/` (bisa juga diunduh dari menu Prediksi CSV). Satu baris untuk satu orang, tanpa kolom label. Di dataset kedua, tekanan darah ditulis sebagai `Systolic_BP` dan `Diastolic_BP`, atau `Blood Pressure` seperti `120/80`.
-
-Angka dari `predict_proba` hanya keluaran model, bukan peluang klinis.
-
-Panduan lain: [`docs/LOCALHOST.md`](<Sleep Disorder/docs/LOCALHOST.md>) dan [`docs/PANDUAN_KODE_KLASIFIKASI.md`](<Sleep Disorder/docs/PANDUAN_KODE_KLASIFIKASI.md>).
-
-## File hasil
-
-| File | Isi |
+| Nama | NIM |
 |---|---|
-| `outputs/results/model_comparison.csv` | perbandingan kedua model |
-| `outputs/results/*_metrics.json` | akurasi, presisi, recall, F1 makro, laporan klasifikasi |
-| `outputs/results/*_predictions.csv` | label asli dan tebakan di data uji |
-| `outputs/results/*_ga_history.csv` | fitness tiap generasi |
-| `outputs/results/*_summary.json` | ringkasan dan konfigurasi |
-| `outputs/figures/*.png` | grafik distribusi kelas dan perkembangan GA |
-| `outputs/results/*_confusion_matrix.png` | confusion matrix |
-| `models/*.joblib` | model tersimpan |
+| (isi nama) | (isi NIM) |
+| (isi nama) | (isi NIM) |
+| (isi nama) | (isi NIM) |
 
-## Pengujian
+## Deskripsi
+
+Sistem untuk mengklasifikasikan tingkat insomnia dan jenis gangguan tidur menggunakan K-Nearest Neighbors (KNN). Algoritma Genetika (GA) dipakai untuk memilih fitur dan nilai k. Proyek ini untuk pembelajaran, bukan alat diagnosis.
+
+## Dataset
+
+- [Onidra](https://data.mendeley.com/datasets/sg2whyws4h/2): 10.008 data, 17 fitur, label 4 tingkat insomnia.
+- [Sleep Health and Lifestyle](https://www.kaggle.com/datasets/uom190346a/sleep-health-and-lifestyle-dataset) (sintetis): 374 data, 12 fitur, label `None`, `Insomnia`, `Sleep Apnea`.
+
+Dataset disimpan di `Sleep Disorder/data/raw/`.
+
+## Alur
+
+1. Pembagian data 80% latih dan 20% uji.
+2. Imputasi, standardisasi, dan one-hot encoding (dipelajari dari data latih saja untuk mencegah data leakage).
+3. KNN dasar: pencarian k dengan GridSearchCV.
+4. KNN + GA: pemilihan fitur dan k.
+5. Evaluasi pada data uji: akurasi, precision, recall, F1-score, confusion matrix.
+
+## Struktur file
+
+Semua ada di folder `Sleep Disorder/`.
+
+- `main.py` : program utama (training dan evaluasi)
+- `app.py` : aplikasi Streamlit
+- `src/` : kode data, preprocessing, GA, evaluasi
+- `data/` : dataset dan templat CSV
+- `models/` : model yang sudah dilatih
+- `outputs/` : hasil dan grafik
+- `requirements.txt` : daftar pustaka
+
+## Cara menjalankan
 
 ```bash
-python -m unittest discover -s tests -v
+cd "Sleep Disorder"
+pip install -r requirements.txt
+python main.py
+streamlit run app.py
 ```
 
-Yang diuji: pemuatan dataset, penanganan baris identik, pipeline KNN, dan fungsi dasar GA.
+## Hasil
 
-## Supaya tidak ada data bocor
+| Dataset | Model | Akurasi | F1 makro |
+|---|---|---|---|
+| Onidra | KNN | 87,8% | 84,9% |
+| Onidra | KNN + GA | 87,1% | 85,3% |
+| Sleep Health | KNN | 86,7% | 83,4% |
+| Sleep Health | KNN + GA | 89,3% | 87,5% |
 
-- Kolom ID tidak dipakai sebagai fitur.
-- Di Onidra, `Doctor Opinion Anxiety` serta butir ISI, HAM, dan AD dibuang karena berkaitan dengan pembentukan label.
-- Di dataset kedua, `Blood Pressure` dipecah jadi sistolik dan diastolik.
-- Imputasi, encoding, dan scaling ada di dalam pipeline, jadi hanya belajar dari data latih.
-- Pencarian K dan GA hanya memakai data latih. Data uji dipakai di akhir saja.
-- Di dataset kedua, baris dengan isi fitur yang sama dikelompokkan supaya tidak terpisah ke data latih dan uji.
+## Tautan
 
-Catatan penting soal dataset kedua: dari 374 baris hanya ada 109 profil unik, dan 22 profil yang sama persis punya label berbeda. Artinya labelnya tidak konsisten.
-
-## Batasan
-
-- Dataset kedua sintetis, jadi tidak membuktikan model bisa mendeteksi Sleep Apnea sungguhan.
-- Skor kedua dataset tidak bisa dibandingkan langsung karena sumber, fitur, dan cara pelabelannya beda.
-- Jangan dipakai untuk skrining, diagnosis, atau menentukan pengobatan.
-
-## Sumber dataset
-
-- [Onidra, Mendeley Data v2](https://data.mendeley.com/datasets/sg2whyws4h/2) (DOI: `10.17632/sg2whyws4h.2`)
-- [Sleep Health and Lifestyle, Kaggle](https://www.kaggle.com/datasets/uom190346a/sleep-health-and-lifestyle-dataset)
-- [Keterangan bahwa dataset tersebut sintetis](https://github.com/grascya/Sleep-Health_-Lifestyle-Dataset)
-
+- Laporan: (isi link Drive)
+- Video presentasi: (isi link YouTube)
