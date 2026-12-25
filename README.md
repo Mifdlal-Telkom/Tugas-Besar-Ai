@@ -1,16 +1,16 @@
-# Klasifikasi Gangguan Tidur Menggunakan K-Nearest Neighbors dan Algoritma Genetika
+# Klasifikasi Gangguan Tidur Menggunakan K-Nearest Neighbors dengan Optimasi Algoritma Genetika
 
-Tugas Besar Kecerdasan Buatan, Program Studi (isi prodi), Fakultas (isi fakultas), Universitas Telkom (2026).
+Tugas Besar Kecerdasan Buatan, Program Studi Teknik Komputer, Fakultas Teknik Elektro, Universitas Telkom (2026).
 
-Dosen pengampu: (isi nama dosen)
+Dosen pengampu: Dr. Budhi Irawan, S.Si., M.T.
 
 ## Anggota
 
 | Nama | NIM |
 |---|---|
-| (isi nama) | (isi NIM) |
-| (isi nama) | (isi NIM) |
-| (isi nama) | (isi NIM) |
+| Mifdlal Zhafran Riyadi | 101032400038 |
+| Jevon Alpha Alcander | 101032400005 |
+| Emanuel Gelu Wae Raga | 101032400111 |
 
 ## Deskripsi
 
