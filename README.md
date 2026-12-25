@@ -10,7 +10,6 @@ Di tiap percobaan kami membandingkan:
 - **KNN dasar**, nilai K dicari dengan `GridSearchCV`.
 - **KNN + GA**, fitur dan nilai K dipilih sekaligus oleh Algoritma Genetika.
 
-> Proyek ini untuk belajar, **bukan alat diagnosis**. Onidra adalah data survei dengan penilaian klinisi, bukan rekaman polysomnography (PSG).
 
 ## Yang dibutuhkan
 
@@ -176,4 +175,3 @@ Catatan penting soal dataset kedua: dari 374 baris hanya ada 109 profil unik, da
 - [Sleep Health and Lifestyle, Kaggle](https://www.kaggle.com/datasets/uom190346a/sleep-health-and-lifestyle-dataset)
 - [Keterangan bahwa dataset tersebut sintetis](https://github.com/grascya/Sleep-Health_-Lifestyle-Dataset)
 
-Sebelum membagikan ulang dataset, cek dulu lisensinya.
