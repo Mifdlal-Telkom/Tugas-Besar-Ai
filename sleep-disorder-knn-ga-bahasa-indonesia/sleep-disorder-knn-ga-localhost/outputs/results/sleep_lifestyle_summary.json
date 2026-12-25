@@ -1,0 +1,47 @@
+{
+  "dataset": "sleep_lifestyle",
+  "dataset_display_name": "Kesehatan dan Gaya Hidup Tidur (data sintetis)",
+  "rows": 374,
+  "features_before_selection": 12,
+  "train_samples": 299,
+  "test_samples": 75,
+  "target_column": "Sleep Disorder",
+  "class_distribution": {
+    "None": 219,
+    "Sleep Apnea": 78,
+    "Insomnia": 77
+  },
+  "baseline_best_k": 15,
+  "baseline_cv_macro_f1": 0.8544589712911546,
+  "baseline_test": {
+    "dataset": "sleep_lifestyle",
+    "model": "KNN_Baseline",
+    "accuracy": 0.8666666666666667,
+    "precision_macro": 0.8206140350877194,
+    "recall_macro": 0.8537878787878789,
+    "f1_macro": 0.8342549923195085,
+    "test_samples": 75
+  },
+  "ga_selected_features": [
+    "Age",
+    "Occupation",
+    "Physical Activity Level",
+    "Heart Rate",
+    "Systolic_BP",
+    "Diastolic_BP"
+  ],
+  "ga_best_k": 15,
+  "ga_cv_macro_f1": 0.8526931715528695,
+  "ga_test": {
+    "dataset": "sleep_lifestyle",
+    "model": "KNN_GA",
+    "accuracy": 0.8933333333333333,
+    "precision_macro": 0.8587690631808278,
+    "recall_macro": 0.8982323232323232,
+    "f1_macro": 0.8751803751803752,
+    "test_samples": 75
+  },
+  "ga_population_size": 4,
+  "ga_generations": 4,
+  "note": "Dataset sintetis; hasil hanya untuk demonstrasi metodologi."
+}

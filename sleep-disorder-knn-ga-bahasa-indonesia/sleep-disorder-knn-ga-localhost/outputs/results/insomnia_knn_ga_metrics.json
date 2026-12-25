@@ -1,0 +1,56 @@
+{
+  "metrics": {
+    "dataset": "insomnia",
+    "model": "KNN_GA",
+    "accuracy": 0.8711288711288712,
+    "precision_macro": 0.8635406536288702,
+    "recall_macro": 0.8454529433305307,
+    "f1_macro": 0.853143085587625,
+    "test_samples": 2002
+  },
+  "classification_report": {
+    "Moderate insomnia": {
+      "precision": 0.8674101610904585,
+      "recall": 0.9320905459387483,
+      "f1-score": 0.8985879332477535,
+      "support": 751.0
+    },
+    "No insomnia": {
+      "precision": 0.8078817733990148,
+      "recall": 0.703862660944206,
+      "f1-score": 0.7522935779816514,
+      "support": 233.0
+    },
+    "Severe insomnia": {
+      "precision": 0.9043062200956937,
+      "recall": 0.9174757281553398,
+      "f1-score": 0.9108433734939759,
+      "support": 412.0
+    },
+    "Subthreshold insomnia": {
+      "precision": 0.8745644599303136,
+      "recall": 0.8283828382838284,
+      "f1-score": 0.8508474576271187,
+      "support": 606.0
+    },
+    "accuracy": 0.8711288711288712,
+    "macro avg": {
+      "precision": 0.8635406536288702,
+      "recall": 0.8454529433305307,
+      "f1-score": 0.853143085587625,
+      "support": 2002.0
+    },
+    "weighted avg": {
+      "precision": 0.8702406141748754,
+      "recall": 0.8711288711288712,
+      "f1-score": 0.8696328525176521,
+      "support": 2002.0
+    }
+  },
+  "labels": [
+    "Moderate insomnia",
+    "No insomnia",
+    "Severe insomnia",
+    "Subthreshold insomnia"
+  ]
+}
