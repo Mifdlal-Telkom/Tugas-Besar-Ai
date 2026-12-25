@@ -1,320 +1,179 @@
-# Proyek Klasifikasi Gangguan Tidur Menggunakan KNN dan Algoritma Genetika
+# Klasifikasi Gangguan Tidur dengan KNN dan Algoritma Genetika
 
-Proyek ini mengimplementasikan dua eksperimen klasifikasi Machine Learning menggunakan Python. Kedua dataset diproses dan dievaluasi **secara terpisah** karena memiliki struktur fitur, sumber data, dan label target yang berbeda.
+Tugas besar Kecerdasan Buatan. Ada dua percobaan yang dijalankan sendiri-sendiri, karena kolom, sumber data, dan labelnya beda:
 
-1. **Dataset Onidra — klasifikasi insomnia:** memprediksi empat kategori pada kolom `Doctor Opinion Insomnia`, yaitu `No insomnia`, `Subthreshold insomnia`, `Moderate insomnia`, dan `Severe insomnia`.
-2. **Dataset Kesehatan dan Gaya Hidup Tidur:** memprediksi tiga label pada kolom `Sleep Disorder`, yaitu `None`, `Insomnia`, dan `Sleep Apnea`. Dokumentasi publik menyebut dataset ini sintetis/fiktif, sehingga penggunaannya hanya untuk demonstrasi metode, bukan bukti kemampuan deteksi klinis Sleep Apnea.
+1. **Onidra (insomnia).** Menebak kolom `Doctor Opinion Insomnia`: `No insomnia`, `Subthreshold insomnia`, `Moderate insomnia`, atau `Severe insomnia`.
+2. **Kesehatan dan Gaya Hidup Tidur.** Menebak kolom `Sleep Disorder`: `None`, `Insomnia`, atau `Sleep Apnea`. Dataset ini sintetis, jadi hanya untuk mencoba metodenya.
 
-Setiap eksperimen membandingkan dua model:
+Di tiap percobaan kami membandingkan:
 
-- **KNN Dasar:** nilai K dipilih menggunakan `GridSearchCV` pada data latih.
-- **KNN + Algoritma Genetika (GA):** Algoritma Genetika memilih kombinasi fitur dan nilai K secara bersamaan.
+- **KNN dasar**, nilai K dicari dengan `GridSearchCV`.
+- **KNN + GA**, fitur dan nilai K dipilih sekaligus oleh Algoritma Genetika.
 
-> **Penting:** Onidra merupakan data survei terstruktur dengan anotasi klinisi, bukan rekaman polysomnography (PSG). Dataset Kesehatan dan Gaya Hidup Tidur yang disertakan dinyatakan sintetis/fiktif dalam dokumentasi publik. Aplikasi ini dibuat untuk pembelajaran dan penelitian akademik, bukan untuk diagnosis, skrining, atau rekomendasi medis.
+> Proyek ini untuk belajar, **bukan alat diagnosis**. Onidra adalah data survei dengan penilaian klinisi, bukan rekaman polysomnography (PSG).
 
-## 1. Persyaratan perangkat lunak
+## Yang dibutuhkan
 
-- Python 3.10 atau lebih baru (disarankan Python 3.11 atau 3.12).
-- `pip` untuk memasang pustaka Python.
-- Windows, macOS, Linux, atau Google Colab.
-- Memori komputer yang memadai untuk membaca berkas Excel Onidra.
+- Python 3.10 ke atas (disarankan 3.11 atau 3.12) dan `pip`
+- Windows, macOS, Linux, atau Google Colab
+- RAM yang cukup untuk membuka file Excel Onidra
 
-## 2. Struktur folder proyek
+## Isi folder
+
+Semua ada di dalam `Sleep Disorder/`.
 
 ```text
-sleep-disorder-knn-ga/
+Sleep Disorder/
 ├── data/
-│   ├── templates/          # Templat CSV untuk data baru
-│   ├── raw/                # Dataset sumber
-│   ├── processed/          # Lokasi data hasil pemrosesan
-│   └── README.md
-├── notebooks/              # Notebook untuk setiap tahapan eksperimen
-├── src/                    # Modul utama program
-│   ├── config.py
-│   ├── data.py
-│   ├── preprocessing.py
-│   ├── models.py
-│   ├── metrics.py
-│   ├── ga.py
-│   ├── eda.py
-│   ├── experiment.py
-│   └── inference.py
-├── tests/                   # Pengujian otomatis
-├── docs/                    # Panduan dan dokumentasi proyek
-│   ├── LOCALHOST.md
-│   ├── PANDUAN_KODE_KLASIFIKASI.md
-│   ├── PANDUAN_MENJALANKAN.md
-│   ├── DATASET_SUMMARY.md
-│   └── ALUR_KERJA_DAN_JOBDESK.md
-├── outputs/
-│   ├── predictions/        # Lokasi hasil prediksi
-│   ├── results/            # Tabel dan ringkasan hasil eksperimen
-│   └── figures/            # Grafik dan matriks konfusi
-├── models/                  # Model yang sudah dilatih
-├── main.py                  # Program untuk menjalankan eksperimen
-├── app.py                   # Aplikasi antarmuka Streamlit
-├── setup_windows.bat        # Pemasangan pustaka pada Windows
-├── run_app.bat              # Menjalankan aplikasi
-├── run_training_quick.bat   # Menjalankan uji pelatihan singkat
-├── requirements.txt         # Daftar pustaka Python
-├── MODEL_CARD.md            # Ringkasan tujuan dan batasan model
-└── README.md
+│   ├── raw/            dataset asli
+│   └── templates/      templat CSV untuk data baru
+├── docs/               panduan tambahan
+├── models/             model yang sudah dilatih
+├── notebooks/          notebook per tahap
+├── outputs/            hasil dan grafik
+├── src/                kode utama
+├── tests/              pengujian
+├── app.py              aplikasi Streamlit
+├── main.py             menjalankan eksperimen
+├── requirements.txt
+├── MODEL_CARD.md
+└── *.bat               jalan pintas untuk Windows
 ```
 
-## 3. Instalasi dan menjalankan proyek di Windows
+## Menjalankan di Windows
 
-### Langkah 1 — Ekstrak berkas ZIP
+Download atau clone repo ini, buka folder `Sleep Disorder`, lalu ketik `cmd` di address bar File Explorer.
 
-Ekstrak ZIP ke folder yang mudah ditemukan, misalnya:
-
-```text
-D:\Kuliah\Kecerdasan Buatan\sleep-disorder-knn-ga
-```
-
-Jangan menjalankan perintah langsung dari dalam berkas ZIP. Ekstrak seluruh isinya terlebih dahulu.
-
-### Langkah 2 — Buka terminal pada folder proyek
-
-Buka folder proyek melalui File Explorer. Klik bilah alamat, ketik `cmd`, lalu tekan Enter. Pastikan terminal berada pada folder yang berisi `main.py` dan `requirements.txt` dengan menjalankan:
-
-```bat
-dir
-```
-
-### Langkah 3 — Buat lingkungan Python terpisah
+Buat dan aktifkan virtual environment:
 
 ```bat
 py -m venv .venv
-```
-
-### Langkah 4 — Aktifkan lingkungan Python
-
-Jika menggunakan Command Prompt:
-
-```bat
 .venv\Scripts\activate.bat
 ```
 
-Jika menggunakan PowerShell:
+Kalau pakai PowerShell, aktifkan dengan `.\.venv\Scripts\Activate.ps1`. Kalau ditolak, pakai Command Prompt saja.
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-Jika PowerShell menolak menjalankan skrip, gunakan Command Prompt atau jalankan Python melalui `.venv\Scripts\python.exe`.
-
-### Langkah 5 — Pasang seluruh pustaka
-
-Cara otomatis: klik dua kali `setup_windows.bat`.
-
-Atau jalankan perintah berikut secara manual:
+Pasang library (atau klik dua kali `setup_windows.bat`):
 
 ```bat
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### Langkah 6 — Periksa dataset dan jalankan analisis eksplorasi
+Cek data dulu (hasilnya di `outputs/results/` dan `outputs/figures/`):
 
 ```bat
 python main.py --dataset all --eda-only
 ```
 
-Periksa ringkasan data pada `outputs/results/` dan grafik distribusi kelas pada `outputs/figures/`.
-
-### Langkah 7 — Jalankan uji awal dengan konfigurasi ringan
+Coba jalankan versi ringan untuk memastikan tidak ada error. Hasilnya jangan dipakai sebagai hasil akhir.
 
 ```bat
 python main.py --dataset all --population 4 --generations 2 --ga-cv 2
 ```
 
-Perintah ini menggunakan populasi dan jumlah generasi kecil untuk memeriksa apakah alur program berjalan. **Hasil uji singkat ini tidak boleh digunakan sebagai hasil akhir penelitian.**
-
-### Langkah 8 — Jalankan eksperimen
-
-Untuk menjalankan kedua dataset dengan konfigurasi bawaan:
+Kalau aman, jalankan yang penuh:
 
 ```bat
 python main.py --dataset all
 ```
 
-Eksperimen juga dapat dijalankan satu per satu:
+## Menjalankan di Google Colab
 
-```bat
-python main.py --dataset insomnia
-python main.py --dataset sleep_lifestyle
-```
-
-Pengaturan bawaan Algoritma Genetika pada kode adalah populasi 8 individu, 4 generasi, dan 3 lipatan validasi silang. Pengaturan ini merupakan konfigurasi awal program dan harus dijustifikasi atau diuji kembali sebelum dijadikan konfigurasi eksperimen akhir.
-
-## 4. Menjalankan proyek di Google Colab
-
-1. Unggah ZIP proyek ke Google Drive, lalu ekstrak.
-2. Buka notebook baru di [Google Colab](https://colab.research.google.com/).
-3. Hubungkan Google Drive:
+Upload folder proyek ke Google Drive, lalu di notebook Colab:
 
 ```python
 from google.colab import drive
 drive.mount('/content/drive')
-```
 
-4. Pindah ke folder proyek (sesuaikan jalurnya dengan lokasi penyimpanan):
+# sesuaikan dengan lokasi folder kamu
+%cd "/content/drive/MyDrive/Tugas-Besar-Ai/Sleep Disorder"
 
-```python
-%cd /content/drive/MyDrive/sleep-disorder-knn-ga
-```
-
-5. Pasang pustaka:
-
-```python
 !pip install -r requirements.txt
-```
-
-6. Jalankan analisis eksplorasi:
-
-```python
 !python main.py --dataset all --eda-only
-```
-
-7. Jalankan uji awal:
-
-```python
-!python main.py --dataset all --population 4 --generations 2 --ga-cv 2
-```
-
-8. Jika uji awal berhasil, jalankan konfigurasi eksperimen yang telah ditetapkan:
-
-```python
 !python main.py --dataset all
 ```
 
-Notebook pada folder `notebooks/` juga dapat digunakan untuk mempelajari tahapan proyek secara terpisah. Pastikan jalur folder pada sel awal notebook sudah sesuai.
+Kalau pakai notebook di `notebooks/`, cek dulu path di sel paling atas.
 
-## 5. Menjalankan tahapan atau dataset tertentu
-
-Hanya menjalankan analisis eksplorasi:
+## Pilihan perintah
 
 ```bash
-python main.py --dataset insomnia --eda-only
-python main.py --dataset sleep_lifestyle --eda-only
-```
-
-Menjalankan eksperimen untuk satu dataset:
-
-```bash
-python main.py --dataset insomnia
-python main.py --dataset sleep_lifestyle
-```
-
-Menjalankan kedua dataset:
-
-```bash
-python main.py --dataset all
-```
-
-Mengubah parameter Algoritma Genetika:
-
-```bash
+python main.py --dataset insomnia            # Onidra saja
+python main.py --dataset sleep_lifestyle     # dataset kedua saja
 python main.py --dataset all --population 12 --generations 8 --ga-cv 3
-```
-
-Melihat seluruh pilihan perintah:
-
-```bash
 python main.py --help
 ```
 
-## 6. Hasil yang dibuat program
+Tambahkan `--eda-only` kalau cuma mau analisis data.
 
-Setelah eksperimen berhasil dijalankan, program membuat berkas berikut:
+Bawaan GA di kode: populasi 8, 4 generasi, 3-fold CV. Ini baru setelan awal, jadi perlu diuji lagi sebelum dipakai untuk eksperimen akhir.
 
-| Lokasi berkas | Isi |
-|---|---|
-| `outputs/results/model_comparison.csv` | Perbandingan KNN Dasar dan KNN + GA pada masing-masing dataset |
-| `outputs/results/*_metrics.json` | Akurasi, presisi makro, recall makro, F1 makro, dan laporan klasifikasi |
-| `outputs/results/*_predictions.csv` | Label sebenarnya dan label hasil prediksi pada data uji |
-| `outputs/results/*_ga_history.csv` | Riwayat fitness pada setiap generasi GA |
-| `outputs/results/*_summary.json` | Ringkasan eksperimen dan konfigurasi model |
-| `outputs/figures/*_class_distribution.png` | Grafik distribusi kelas |
-| `outputs/figures/*_confusion_matrix.png` | Matriks konfusi model |
-| `outputs/figures/*_ga_convergence.png` | Grafik perkembangan fitness Algoritma Genetika |
-| `models/*.joblib` | Model dan pipeline yang telah dilatih |
-| `data/templates/*.csv` | Templat masukan untuk prediksi data baru |
-| `outputs/predictions/` | Lokasi penyimpanan hasil prediksi |
-
-## 7. Menjalankan aplikasi pada komputer sendiri (localhost)
-
-Aplikasi menggunakan Streamlit dan memiliki empat menu: **Ringkasan, Pelatihan Model, Prediksi Manual, dan Prediksi CSV**.
-
-Jalankan dari folder utama proyek:
+## Aplikasi Streamlit
 
 ```bash
 python -m streamlit run app.py
 ```
 
-Buka alamat berikut pada peramban:
+Buka `http://localhost:8501`. Untuk berhenti, tekan `Ctrl+C` di terminal.
 
-```text
-http://localhost:8501
-```
+Ada empat menu:
 
-Biarkan terminal tetap berjalan selama aplikasi digunakan. Untuk menghentikan server, tekan `Ctrl+C` pada terminal.
+- **Ringkasan**: perbandingan hasil, confusion matrix, dan grafik GA
+- **Pelatihan Model**: melatih dan menyimpan model
+- **Prediksi Manual**: isi data satu responden
+- **Prediksi CSV**: prediksi banyak data sekaligus, hasilnya bisa diunduh
 
-Panduan Windows yang lebih rinci tersedia pada [`docs/LOCALHOST.md`](docs/LOCALHOST.md). Untuk mengetahui letak kode yang menghasilkan kelas prediksi, baca [`docs/PANDUAN_KODE_KLASIFIKASI.md`](docs/PANDUAN_KODE_KLASIFIKASI.md).
+Model harus sudah dilatih sebelum menu prediksi dipakai.
 
-### Fungsi menu aplikasi
+Untuk data baru, pakai templat di `data/templates/` (bisa juga diunduh dari menu Prediksi CSV). Satu baris untuk satu orang, tanpa kolom label. Di dataset kedua, tekanan darah ditulis sebagai `Systolic_BP` dan `Diastolic_BP`, atau `Blood Pressure` seperti `120/80`.
 
-1. **Ringkasan** — menampilkan perbandingan hasil KNN Dasar dan KNN + GA, metrik data uji, matriks konfusi, serta grafik perkembangan Algoritma Genetika.
-2. **Pelatihan Model** — melatih model untuk kedua dataset dan menyimpan model serta hasil evaluasi.
-3. **Prediksi Manual** — menerima masukan satu responden dan menampilkan kelas hasil prediksi.
-4. **Prediksi CSV** — menyediakan templat, menerima beberapa baris data baru, menjalankan prediksi sekaligus, dan menyediakan berkas hasil untuk diunduh.
+Angka dari `predict_proba` hanya keluaran model, bukan peluang klinis.
 
-Model harus dilatih terlebih dahulu sebelum menu prediksi digunakan. Pelatihan dapat dilakukan melalui menu **Pelatihan Model** atau dengan perintah `python main.py --dataset all`.
+Panduan lain: [`docs/LOCALHOST.md`](<Sleep Disorder/docs/LOCALHOST.md>) dan [`docs/PANDUAN_KODE_KLASIFIKASI.md`](<Sleep Disorder/docs/PANDUAN_KODE_KLASIFIKASI.md>).
 
-### Format data baru
+## File hasil
 
-Templat tersedia pada `data/templates/` dan dapat diunduh kembali melalui menu Prediksi CSV. Setiap baris CSV mewakili satu data baru. Jangan sertakan kolom target atau label.
+| File | Isi |
+|---|---|
+| `outputs/results/model_comparison.csv` | perbandingan kedua model |
+| `outputs/results/*_metrics.json` | akurasi, presisi, recall, F1 makro, laporan klasifikasi |
+| `outputs/results/*_predictions.csv` | label asli dan tebakan di data uji |
+| `outputs/results/*_ga_history.csv` | fitness tiap generasi |
+| `outputs/results/*_summary.json` | ringkasan dan konfigurasi |
+| `outputs/figures/*.png` | grafik distribusi kelas dan perkembangan GA |
+| `outputs/results/*_confusion_matrix.png` | confusion matrix |
+| `models/*.joblib` | model tersimpan |
 
-Untuk dataset Kesehatan dan Gaya Hidup Tidur, tekanan darah pada templat ditulis sebagai `Systolic_BP` dan `Diastolic_BP`. Aplikasi juga dapat menerima kolom `Blood Pressure` dengan format seperti `120/80`.
-
-Prediksi menggunakan pipeline preprocessing yang telah dipelajari dari data latih. Model GA hanya menggunakan fitur yang terpilih saat pelatihan. Skor maksimum dari `predict_proba` adalah keluaran model, bukan probabilitas klinis yang telah dikalibrasi.
-
-## 8. Menjalankan pengujian program
-
-Jalankan dari folder utama proyek:
+## Pengujian
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Pengujian mencakup pemuatan kedua dataset, penanganan profil prediktor identik, pipeline preprocessing dan KNN, serta fungsi dasar Algoritma Genetika.
+Yang diuji: pemuatan dataset, penanganan baris identik, pipeline KNN, dan fungsi dasar GA.
 
-## 9. Metodologi dan pencegahan kebocoran data
+## Supaya tidak ada data bocor
 
-- Kolom identitas peserta tidak digunakan sebagai fitur prediktor.
-- Pada Onidra, target `Doctor Opinion Insomnia` memiliki empat kategori. Kolom `Doctor Opinion Anxiety`, butir ISI, HAM, dan AD dikeluarkan dari fitur untuk mengurangi risiko model mempelajari kembali instrumen atau indikator yang berkaitan dengan pembentukan label.
-- Pada dataset Kesehatan dan Gaya Hidup Tidur, `Person ID` dikeluarkan. Kolom `Blood Pressure` dipisahkan menjadi fitur numerik `Systolic_BP` dan `Diastolic_BP`.
-- Imputasi, encoding, dan scaling berada di dalam pipeline Scikit-learn. Parameter preprocessing dipelajari hanya dari bagian data latih pada setiap lipatan validasi.
-- Nilai K untuk KNN Dasar dipilih menggunakan `GridSearchCV` pada data latih.
-- Kromosom GA berisi gen biner untuk seleksi fitur dan satu gen indeks untuk nilai K. Nilai fitness menggunakan Macro-F1 dari validasi silang pada data latih.
-- Data uji hanya digunakan untuk evaluasi akhir dan tidak digunakan dalam pencarian nilai K atau optimasi GA.
-- Pada dataset Kesehatan dan Gaya Hidup Tidur, profil prediktor yang identik dikelompokkan saat pembagian data dan validasi silang. Audit menemukan 374 baris, 109 profil prediktor unik, serta 22 profil identik dengan label yang berbeda. Hal ini merupakan keterbatasan serius pada konsistensi label dataset.
+- Kolom ID tidak dipakai sebagai fitur.
+- Di Onidra, `Doctor Opinion Anxiety` serta butir ISI, HAM, dan AD dibuang karena berkaitan dengan pembentukan label.
+- Di dataset kedua, `Blood Pressure` dipecah jadi sistolik dan diastolik.
+- Imputasi, encoding, dan scaling ada di dalam pipeline, jadi hanya belajar dari data latih.
+- Pencarian K dan GA hanya memakai data latih. Data uji dipakai di akhir saja.
+- Di dataset kedua, baris dengan isi fitur yang sama dikelompokkan supaya tidak terpisah ke data latih dan uji.
 
-Rincian sumber dan pemeriksaan data tersedia pada `data/README.md` dan `docs/DATASET_SUMMARY.md`.
+Catatan penting soal dataset kedua: dari 374 baris hanya ada 109 profil unik, dan 22 profil yang sama persis punya label berbeda. Artinya labelnya tidak konsisten.
 
-## 10. Mengunggah proyek ke GitHub
+## Batasan
 
-Petunjuk tersedia pada `docs/UPLOAD_KE_GITHUB.md`. Berkas dataset mentah dan model hasil pelatihan dikecualikan dari commit secara bawaan melalui `.gitignore`. Sebelum mengunggah dataset ke repositori publik, periksa lisensi dan izin distribusi ulang dari masing-masing sumber.
+- Dataset kedua sintetis, jadi tidak membuktikan model bisa mendeteksi Sleep Apnea sungguhan.
+- Skor kedua dataset tidak bisa dibandingkan langsung karena sumber, fitur, dan cara pelabelannya beda.
+- Jangan dipakai untuk skrining, diagnosis, atau menentukan pengobatan.
 
-## 11. Batasan interpretasi hasil
+## Sumber dataset
 
-- Onidra merupakan survei terstruktur dengan label dari klinisi, bukan rekaman PSG atau diagnosis yang dihasilkan oleh aplikasi.
-- Dataset Kesehatan dan Gaya Hidup Tidur yang disertakan disebut sintetis/fiktif dalam dokumentasi publik. Hasilnya hanya demonstrasi klasifikasi dan tidak membuktikan kemampuan mendeteksi Sleep Apnea secara klinis.
-- Skor dari dua dataset tidak boleh dibandingkan untuk menyimpulkan bahwa satu gangguan lebih mudah diprediksi daripada gangguan lain karena sumber, fitur, komposisi kelas, dan proses pelabelannya berbeda.
-- Model tidak boleh digunakan sebagai alat skrining, diagnosis, penentuan terapi, atau rekomendasi medis.
+- [Onidra, Mendeley Data v2](https://data.mendeley.com/datasets/sg2whyws4h/2) (DOI: `10.17632/sg2whyws4h.2`)
+- [Sleep Health and Lifestyle, Kaggle](https://www.kaggle.com/datasets/uom190346a/sleep-health-and-lifestyle-dataset)
+- [Keterangan bahwa dataset tersebut sintetis](https://github.com/grascya/Sleep-Health_-Lifestyle-Dataset)
 
-## 12. Sumber dataset
-
-- Onidra, Mendeley Data, Versi 2: https://data.mendeley.com/datasets/sg2whyws4h/2 (DOI: `10.17632/sg2whyws4h.2`).
-- Sleep Health and Lifestyle Dataset: https://www.kaggle.com/datasets/uom190346a/sleep-health-and-lifestyle-dataset.
-- Dokumentasi yang menyebut dataset Sleep Health sintetis: https://github.com/grascya/Sleep-Health_-Lifestyle-Dataset.
+Sebelum membagikan ulang dataset, cek dulu lisensinya.
